@@ -2,25 +2,44 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dossier: Fragmentar la obsolescencia</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Dossier: Fragmentar la obsolescencia | BIENALSUR 2025</title>
+    <meta name="description" content="Proyecto curatorial 'Fragmentar la obsolescencia' y 'La rebelión de la basura'. Exposición artística en el Centro Cultural Parque de España.">
+    <meta name="author" content="BIENALSUR">
     
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tu-usuario.github.io/tu-repo/">
+    <meta property="og:title" content="Dossier: Fragmentar la obsolescencia">
+    <meta property="og:description" content="La rebelión de la basura. Del 15 Oct al 30 Nov en el CCPE.">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%231E1E1C%22/></svg>">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Fuentes: Saira Condensed (Importamos todos los pesos para la animación fluida) -->
+    <!-- Fuentes: Saira Condensed -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@100..900&display=swap" rel="stylesheet">
 
     <style>
         /* --- CONFIGURACIÓN BASE --- */
+        :root {
+            --bg-color: #ffffff;
+            --text-primary: #1E1E1C;
+            --text-secondary: #333333;
+        }
+
         body {
             font-family: 'Saira Condensed', sans-serif;
-            background-color: #ffffff;
-            color: #1E1E1C;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
             overflow-x: hidden;
             font-feature-settings: "kern", "liga", "clig", "calt";
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
         /* --- SISTEMA DE RETÍCULA (GRID) --- */
@@ -41,7 +60,7 @@
         }
         
         .text-lead { font-size: 1.25rem; line-height: 1.4; font-weight: 500; } 
-        .text-body { font-size: 1.125rem; line-height: 1.5; font-weight: 300; color: #333; }
+        .text-body { font-size: 1.125rem; line-height: 1.5; font-weight: 300; color: var(--text-secondary); }
 
         /* --- CEÑIDO DE TEXTO (SHAPE OUTSIDE) --- */
         .title-shape-wrap {
@@ -50,17 +69,18 @@
             height: 580px;
             margin-right: 3rem;
             margin-bottom: 1rem;
-            shape-outside: polygon(0 0, 100% 0, 100% 25%, 65% 25%, 65% 45%, 90% 45%, 90% 100%, 0% 100%);
+            shape-outside: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
             shape-margin: 2.5rem;
         }
 
-        /* --- INTERACCIÓN TIPOGRÁFICA (TODO LIGHT POR DEFECTO) --- */
+        /* --- INTERACCIÓN TIPOGRÁFICA --- */
         .interactive-text span {
             display: inline-block;
-            font-weight: 300; /* Peso base Light para todo */
-            transition: font-weight 0.1s linear, letter-spacing 0.1s linear; /* Transición lineal para respuesta inmediata */
+            font-weight: 300;
+            transition: font-weight 0.1s linear, letter-spacing 0.1s linear;
             cursor: default;
             transform-origin: center;
+            will-change: font-weight, letter-spacing;
         }
 
         /* --- UTILIDADES --- */
@@ -69,16 +89,31 @@
         .download-link {
             border-bottom: 1px solid #000;
             padding-bottom: 2px;
-            transition: all 0.3s;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
         .download-link:hover {
             color: #666;
             border-color: #666;
         }
 
+        /* --- RESPONSIVE --- */
         @media (max-width: 768px) {
-            .page-container { padding-left: 1.5rem; padding-right: 1.5rem; }
-            .title-shape-wrap { float: none; width: 100%; height: auto; shape-outside: none; margin-right: 0; }
+            .page-container { 
+                padding-left: 1.5rem; 
+                padding-right: 1.5rem; 
+            }
+            .title-shape-wrap { 
+                float: none; 
+                width: 100%; 
+                height: auto; 
+                shape-outside: none; 
+                margin-right: 0;
+                margin-bottom: 2rem;
+            }
+            svg {
+                max-width: 100%;
+                height: auto;
+            }
         }
     </style>
 </head>
@@ -89,12 +124,12 @@
         
         <header class="border-b border-black pb-4 mb-12 flex justify-between items-end">
             <h1 class="text-xl font-bold tracking-tight">Km 278,9</h1>
-            <span class="text-sm font-bold tracking-widest uppercase">EL CCPE ESTÁ BIENALSUR</span>
+            <span class="text-sm font-bold tracking-widest uppercase text-right">EL CCPE ESTÁ BIENALSUR</span>
         </header>
 
         <div class="grid grid-cols-12 gap-8">
             <!-- Columna Izquierda -->
-            <aside class="col-span-12 md:col-span-4 space-y-10 pr-6 md:border-r border-gray-100">
+            <aside class="col-span-12 md:col-span-4 space-y-10 pr-0 md:pr-6 md:border-r border-gray-100">
                 <div>
                     <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-gray-500 mb-2">Coordenadas</h3>
                     <p class="text-xl font-medium leading-tight">Del 15 Oct al 30 Nov</p>
@@ -127,8 +162,8 @@
             <main class="col-span-12 md:col-span-8 flex flex-col gap-10">
                 
                 <!-- SVG Hero Title -->
-                <div class="w-full max-w-lg">
-                   <svg viewBox="0 0 839 1337" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+                <div class="w-full max-w-lg mx-auto md:mx-0">
+                   <svg viewBox="0 0 839 1337" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto" aria-hidden="true">
                         <g clip-path="url(#clip0_40_3)">
                         <path d="M335.981 1230.83H320.074V1337.02H335.981V1230.83Z" fill="#1E1E1C"/>
                         <path d="M320.074 1216.5H335.981V1193.65L320.074 1186.26V1216.5Z" fill="#1E1E1C"/>
@@ -186,8 +221,8 @@
     </section>
 
     <!-- SECCIÓN 2: LA FRACTURA -->
-    <section class="w-full py-16">
-        <svg width="1657" height="950" viewBox="0 0 1657 950" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto block">
+    <section class="w-full py-16" aria-label="Ilustración conceptual: La fractura">
+        <svg viewBox="0 0 1657 950" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto block" aria-hidden="true">
             <path d="M1657 515.153V435.042V411.671L1655.25 412.813L1499.48 515.153L1261.84 671.281L1176.81 727.159H953.927L953.899 671.281V516.49H1135.92L1137.95 515.153H1139.17H1137.95L1482.72 289.109V0L649.711 0.807799L423.157 178.691V515.153V834.624H1397.35V950L1657 817.465V817.604V515.153Z" fill="black"/>
             <path d="M0 0V671.281H216.422V515.153V76.0446L326.957 0H0Z" fill="black"/>
             <path d="M1214.24 322.758H1199.8L1195.23 325.125L1196.88 327.66L1200.58 325.961H1212.69L1215.47 329.499V341.309H1199.58L1197.13 339.137L1197.15 334.931L1205.28 331.476L1207.43 334.346L1205.11 336.073L1207.06 338.663L1211.63 335.153L1205.87 327.688L1193.98 333.009V340.585L1197.99 344.513H1218.67V328.19L1214.24 322.758Z" fill="white"/>
@@ -227,7 +262,7 @@
         
         <!-- SVG TÍTULO (CON CEÑIDO DE TEXTO) -->
         <div class="title-shape-wrap">
-             <svg viewBox="0 0 850 833" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+             <svg viewBox="0 0 850 833" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto" aria-hidden="true">
                 <g clip-path="url(#clip0_53_37)">
                 <path d="M536.77 206.394H595.782L611.088 218.049V286.413H624.897H635.839V272.61H624.897V210.952L600.602 192.656L522.375 193.047" fill="#1E1E1C"/>
                 <path d="M576.828 286.413V272.61H565.885V210.952L542.111 193.047L499.904 192.656V286.413H513.843V206.394H536.77L552.142 218.049V286.413H565.885H576.828Z" fill="#1E1E1C"/>
@@ -282,7 +317,7 @@
                     Es el sedimento simbólico de una modernidad que acelera el consumo. Al recuperar estos fragmentos, no solo los salvamos del olvido, sino que activamos su potencial político para narrar otras historias posibles, aquellas que el mercado intenta silenciar bajo la etiqueta de lo inútil.
                 </p>
                 <p>
-                    Esta muestra invita a detener la mirada en el detalle, en la textura del desgaste, en la belleza de lo imperfecto. Es una militancia de la materia que nos exige repensar nuestra relación con el tiempo, con el consumo y con la huella que dejamos en el mundo.
+                    Esta muestra invita a detener la mirada en el detalle, en la textura del desgaste, en la belleza de lo imperfecto. Es una militancia de la materia que nos exige repensar nuestra relación con el tiempo, con el consumo y con la huella que dejamos en el mundo. En esa fricción entre el descarte y la permanencia, el arte se erige como el último refugio de la memoria material.
                 </p>
             </div>
 
@@ -291,11 +326,11 @@
                 <p class="text-3xl font-light mb-4">
                     <span>Es</span> <span>la</span> <span>conjunción</span> <span>estética</span> <span>donde</span> <span>el</span> <span>residuo</span> <span>se</span> <span>vuelve</span> <span>signo.</span>
                 </p>
-                <p class="text-xl text-gray-600 mb-8">
+                <p class="text-xl text-gray-600 mb-8 max-w-3xl text-balance leading-relaxed">
                     <span>El</span> <span>fallo</span> <span>se</span> <span>vuelve</span> <span>voz.</span> <span>Lo</span> <span>"achicharrado"</span> <span>se</span> <span>transforma</span> <span>en</span> <span>identidad.</span> <span>Cuando</span> <span>lo</span> <span>obsoleto</span> <span>se</span> <span>vuelve</span> <span>político,</span> <span>la</span> <span>linealidad</span> <span>se</span> <span>quiebra</span> <span>y</span> <span>se</span> <span>abren,</span> <span>por</span> <span>fin,</span> <span>otras</span> <span>temporalidades.</span>
                 </p>
                 <!-- Subtítulo final agrandado con interacción -->
-                <p class="text-4xl uppercase tracking-widest font-bold mt-8">
+                <p class="text-xl md:text-2xl lg:text-4xl uppercase tracking-widest font-bold mt-8 whitespace-nowrap">
                     <span>No</span> <span>es</span> <span>sobre</span> <span>los</span> <span>restos.</span> <span>Es</span> <span>sobre</span> <span>la</span> <span>persistencia.</span>
                 </p>
             </div>
@@ -308,7 +343,7 @@
         <div class="grid grid-cols-12 gap-10">
             
             <!-- Sobre la empresa/evento -->
-            <div class="col-span-12 md:col-span-6 pr-8 md:border-r border-gray-200">
+            <div class="col-span-12 md:col-span-6 pr-0 md:pr-8 md:border-r border-gray-200">
                 <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-gray-500 mb-6">Sobre BIENALSUR</h4>
                 <div class="text-lg font-light leading-relaxed text-gray-800 mb-4 swiss-text">
                     <p class="mb-4">
@@ -378,53 +413,58 @@
 
     <!-- Script Interacción Lúdica -->
     <script>
-        const interactiveSection = document.getElementById('interactiveSection');
-        const spans = interactiveSection.querySelectorAll('span');
+        // Se ejecuta solo cuando el DOM está completamente cargado
+        document.addEventListener('DOMContentLoaded', () => {
+            const interactiveSection = document.getElementById('interactiveSection');
+            
+            // Comprobamos si existe la sección para evitar errores en consola
+            if (!interactiveSection) return;
 
-        interactiveSection.addEventListener('mousemove', (e) => {
-            const mouseX = e.clientX;
-            const mouseY = e.clientY;
+            const spans = interactiveSection.querySelectorAll('span');
+            
+            // Detectar si el dispositivo es táctil para optimizar eventos
+            const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
 
-            spans.forEach(span => {
-                const rect = span.getBoundingClientRect();
-                const spanX = rect.left + rect.width / 2;
-                const spanY = rect.top + rect.height / 2;
+            if (!isTouchDevice) {
+                interactiveSection.addEventListener('mousemove', (e) => {
+                    // Usamos requestAnimationFrame para suavidad visual (60fps)
+                    window.requestAnimationFrame(() => {
+                        const mouseX = e.clientX;
+                        const mouseY = e.clientY;
 
-                const dist = Math.sqrt(Math.pow(mouseX - spanX, 2) + Math.pow(mouseY - spanY, 2));
-                const maxDist = 200; // Radio de efecto ajustado
+                        spans.forEach(span => {
+                            const rect = span.getBoundingClientRect();
+                            const spanX = rect.left + rect.width / 2;
+                            const spanY = rect.top + rect.height / 2;
 
-                if (dist < maxDist) {
-                    // Efecto basado en proximidad
-                    const weight = 100 + (800 * (1 - dist / maxDist)); // Peso de 100 a 900
-                    const spacing = (1 - dist / maxDist) * 1.5; // Letter spacing sutil
-                    
-                    span.style.fontWeight = weight;
-                    span.style.letterSpacing = `${spacing}px`;
-                } else {
-                    // Regresar al peso original si el mouse está lejos
-                    // Hack rápido para respetar el bold original del título vs texto normal
-                    if (span.parentElement.classList.contains('font-bold') || span.parentElement.classList.contains('text-4xl')) {
-                         span.style.fontWeight = 700;
-                    } else {
-                         span.style.fontWeight = 300;
-                    }
-                    span.style.letterSpacing = '0px';
-                }
-            });
-        });
+                            const dist = Math.sqrt(Math.pow(mouseX - spanX, 2) + Math.pow(mouseY - spanY, 2));
+                            const maxDist = 200; 
 
-        interactiveSection.addEventListener('mouseleave', () => {
-            spans.forEach(span => {
-                // Reset al salir
-                if (span.parentElement.classList.contains('font-bold') || span.parentElement.classList.contains('text-4xl')) {
-                     span.style.fontWeight = 700;
-                } else {
-                     span.style.fontWeight = 300;
-                }
-                span.style.letterSpacing = '0px';
-            });
+                            if (dist < maxDist) {
+                                const weight = 100 + (800 * (1 - dist / maxDist));
+                                const spacing = (1 - dist / maxDist) * 1.5; 
+                                
+                                span.style.fontWeight = weight;
+                                span.style.letterSpacing = `${spacing}px`;
+                            } else {
+                                resetSpan(span);
+                            }
+                        });
+                    });
+                });
+
+                interactiveSection.addEventListener('mouseleave', () => {
+                    spans.forEach(span => resetSpan(span));
+                });
+            }
+
+            function resetSpan(span) {
+                // Al limpiar el estilo inline, el navegador vuelve a usar la regla CSS
+                // ".interactive-text span { font-weight: 300; }" restaurando el estado Light original.
+                span.style.fontWeight = '';
+                span.style.letterSpacing = '';
+            }
         });
     </script>
-
 </body>
 </html>

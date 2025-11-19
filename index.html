@@ -19,10 +19,24 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
+    <!-- Configuración de Tailwind para forzar la fuente en móviles -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Saira Condensed"', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+    
     <!-- Fuentes: Saira Condensed -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@100..900&display=swap" rel="stylesheet">
+    <!-- Fix técnico: &amp; en lugar de & para validación estricta en móviles -->
+    <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@100..900&amp;display=swap" rel="stylesheet">
 
     <style>
         /* --- CONFIGURACIÓN BASE --- */
@@ -40,6 +54,7 @@
             font-feature-settings: "kern", "liga", "clig", "calt";
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility; /* Mejora el renderizado en móviles */
         }
 
         /* --- SISTEMA DE RETÍCULA (GRID) --- */

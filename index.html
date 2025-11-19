@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dossier: Fragmentar la obsolescencia</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fuentes: Saira Condensed (Importamos todos los pesos para la animación fluida) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@100..900&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CONFIGURACIÓN BASE --- */
+        body {
+            font-family: 'Saira Condensed', sans-serif;
+            background-color: #ffffff;
+            color: #1E1E1C;
+            overflow-x: hidden;
+            font-feature-settings: "kern", "liga", "clig", "calt";
+        }
+
+        /* --- SISTEMA DE RETÍCULA (GRID) --- */
+        .page-container {
+            width: 100%;
+            max-width: 1000px; 
+            margin: 0 auto;
+            padding-left: 4rem;  
+            padding-right: 4rem; 
+        }
+
+        /* --- MICROTIPOGRAFÍA SUIZA --- */
+        .swiss-text {
+            hyphens: auto;
+            -webkit-hyphens: auto;
+            text-wrap: pretty;
+            text-align: left;
+        }
+        
+        .text-lead { font-size: 1.25rem; line-height: 1.4; font-weight: 500; } 
+        .text-body { font-size: 1.125rem; line-height: 1.5; font-weight: 300; color: #333; }
+
+        /* --- CEÑIDO DE TEXTO (SHAPE OUTSIDE) --- */
+        .title-shape-wrap {
+            float: left;
+            width: 50%;
+            height: 580px;
+            margin-right: 3rem;
+            margin-bottom: 1rem;
+            shape-outside: polygon(0 0, 100% 0, 100% 25%, 65% 25%, 65% 45%, 90% 45%, 90% 100%, 0% 100%);
+            shape-margin: 2.5rem;
+        }
+
+        /* --- INTERACCIÓN TIPOGRÁFICA (TODO LIGHT POR DEFECTO) --- */
+        .interactive-text span {
+            display: inline-block;
+            font-weight: 300; /* Peso base Light para todo */
+            transition: font-weight 0.1s linear, letter-spacing 0.1s linear; /* Transición lineal para respuesta inmediata */
+            cursor: default;
+            transform-origin: center;
+        }
+
+        /* --- UTILIDADES --- */
+        .clearfix::after { content: ""; clear: both; display: table; }
+        
+        .download-link {
+            border-bottom: 1px solid #000;
+            padding-bottom: 2px;
+            transition: all 0.3s;
+        }
+        .download-link:hover {
+            color: #666;
+            border-color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .page-container { padding-left: 1.5rem; padding-right: 1.5rem; }
+            .title-shape-wrap { float: none; width: 100%; height: auto; shape-outside: none; margin-right: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SECCIÓN 1: EL SISTEMA -->
+    <section class="page-container pt-20 pb-16">
+        
+        <header class="border-b border-black pb-4 mb-12 flex justify-between items-end">
+            <h1 class="text-xl font-bold tracking-tight">Km 278,9</h1>
+            <span class="text-sm font-bold tracking-widest uppercase">EL CCPE ESTÁ BIENALSUR</span>
+        </header>
+
+        <div class="grid grid-cols-12 gap-8">
+            <!-- Columna Izquierda -->
+            <aside class="col-span-12 md:col-span-4 space-y-10 pr-6 md:border-r border-gray-100">
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-gray-500 mb-2">Coordenadas</h3>
+                    <p class="text-xl font-medium leading-tight">Del 15 Oct al 30 Nov</p>
+                    <p class="text-lg leading-tight mt-1 text-gray-600">Centro Cultural Parque de España</p>
+                </div>
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-gray-500 mb-2">Artistas</h3>
+                    <ul class="text-base font-normal space-y-1 leading-snug text-gray-800">
+                        <li>Mele Bruniard (ARG)</li>
+                        <li>Federico Gloriani (ARG)</li>
+                        <li>Juan Grela (ARG)</li>
+                        <li>André Komatsu (BRA)</li>
+                        <li>Tiago Mata Machado (BRA)</li>
+                        <li>Cinthia Marcelle (BRA)</li>
+                        <li>Bruna Mayer (BRA)</li>
+                        <li>Irina Novarese (ITA)</li>
+                        <li>Jesús Ortiz (ARG)</li>
+                        <li>Yanina Pelle (ARG)</li>
+                        <li>Nicolás Robbio (ARG)</li>
+                        <li>Armando Ruiz Ramírez (COL/VEN)</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-gray-500 mb-2">Curaduría</h3>
+                    <p class="text-lg font-medium">BIENALSUR | Clarisa Appendino</p>
+                </div>
+            </aside>
+
+            <!-- Columna Derecha -->
+            <main class="col-span-12 md:col-span-8 flex flex-col gap-10">
+                
+                <!-- SVG Hero Title -->
+                <div class="w-full max-w-lg">
+                   <svg viewBox="0 0 839 1337" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+                        <g clip-path="url(#clip0_40_3)">
+                        <path d="M335.981 1230.83H320.074V1337.02H335.981V1230.83Z" fill="#1E1E1C"/>
+                        <path d="M320.074 1216.5H335.981V1193.65L320.074 1186.26V1216.5Z" fill="#1E1E1C"/>
+                        <path d="M353.699 587.237H335.702L313.316 620.024L358.622 652.788L374.414 629.659L361.293 620.902L354.071 631.646L332.729 616.997L343.551 602.81H394.362L394.315 664.364L367.772 677.835H303.841V613.161L316.729 595.208L304.352 587.237L288.143 608.864V693.431H371.139L410.385 673.676V587.237H354.512H353.699Z" fill="#1E1E1C"/>
+                        <path d="M754.61 628.92L741.931 619.747C748.921 608.817 755.911 597.888 762.924 586.959H839V673.398L799.755 693.154H716.758V608.609L732.967 586.982L745.368 594.954L732.479 612.907V677.581H796.41L822.954 664.11V602.579H771.586" fill="#1E1E1C"/>
+                        <path d="M537.04 981.215H524.569V911.251L497.562 890.987H408.063V996.789H423.901V906.191H491.547L508.941 919.315V996.789H524.569H537.04V981.215Z" fill="#1E1E1C"/>
+                        <path d="M387.859 1230.83L365.519 1242.36L373.531 1254.7L391.691 1246.4H451.024L464.749 1263.75V1321.43H386.814L374.832 1310.82L374.878 1290.26L414.751 1273.44L425.247 1287.32L413.892 1295.87L423.459 1308.51L445.892 1291.39L417.561 1254.84L359.342 1280.81L359.296 1317.89L379.012 1337H480.4V1257.38L458.641 1230.83H387.859Z" fill="#1E1E1C"/>
+                        <path d="M726.163 829.872L718.383 816.701L692.444 829.872H624.147V799.603V783.452V768.341L641.401 754.847H698.435L702.104 758.012L695.463 764.759L705.982 775.064L724.165 756.58L713.599 746.344L706.284 739.273H701.291H639.474L608.379 760.554V777.005V783.452V799.603V845.445H698.296L726.163 829.872Z" fill="#1E1E1C"/>
+                        <path d="M678.278 673.237L667.851 677.557H595.815L583.832 667.576L572.918 677.557L589.243 693.154H675.328L693.326 681.093V664.249V651.286L671.288 631.946H632.669H603.246L598.602 628.296L589.266 620.971V608.841L596.953 602.533H671.288L674.562 605.744L667.944 612.468L678.464 622.75L696.647 604.289L678.789 586.959H593.214L574.962 599.252L574.985 618.291L575.031 618.314L575.078 627.857L596.674 647.011H629H660.977H667.851L678.278 656.231V673.237Z" fill="#1E1E1C"/>
+                        <path d="M566.881 775.064L585.064 756.58L567.206 739.273H481.608L463.356 751.566L463.379 770.605L463.448 770.628L463.472 780.171L485.068 799.326H517.394H549.371H556.268L566.695 808.545V825.551L556.268 829.872H484.209L472.227 819.89L461.312 829.872L477.661 845.445H563.723L581.743 833.407V816.563V803.577L559.682 784.238H521.063H491.664L486.996 780.587L477.661 773.285V761.132L485.37 754.847H559.682L562.956 758.058L556.338 764.759L566.881 775.064Z" fill="#1E1E1C"/>
+                        <path d="M352.352 1132.93H284.032V1102.66V1086.51V1071.4L301.287 1057.9H358.321L362.013 1061.07L355.348 1067.84L365.891 1078.12L373.183 1070.73L384.074 1059.64L373.508 1049.4H373.485L366.17 1042.33H361.177H299.359L268.288 1063.61V1080.06V1086.51V1102.66V1148.5H358.181L387.743 1131.98L378.269 1119.76L352.352 1132.93Z" fill="#1E1E1C"/>
+                        <path d="M509.219 589.755C493.893 603.295 481.701 614.178 467.024 627.14C476.778 638.485 485.3 648.19 493.173 657.247C498.119 653.042 500.883 650.593 505.039 647.058C499.629 640.911 494.589 635.158 489.062 628.873C496.215 622.242 502.973 616.489 509.637 610.389C518.601 617.39 525.963 623.143 534.253 629.613C534.253 639.849 534.3 652.118 534.3 662.631C528.587 667.529 522.479 673.006 517.161 677.557H449.817C449.817 631.831 449.793 583.516 449.77 537.813L468.743 531.066L462.984 516.579L433.724 527.808V693.177H521.667C530.561 685.598 540.477 677.026 549.58 669.262V620.763C535.136 609.695 520.947 598.789 509.196 589.801L509.219 589.755Z" fill="#1E1E1C"/>
+                        <path d="M398.217 763.142L374.623 781.211L401.189 809.954L437.811 785.994V739.273H359.087L328.016 760.554V845.445H417.909L445.776 829.872L437.997 816.701L412.08 829.872H344.271L343.76 768.341L361.038 754.847H424.83L424.481 777.883L403.047 791.886L396.313 784.515L408.76 774.695L398.217 763.142Z" fill="#1E1E1C"/>
+                        <path d="M376.945 968.23L351.029 981.4H283.22L282.709 919.869L299.986 906.375H363.778L363.429 928.256L337.792 944.985H323.162V961.483H340.137L376.759 937.522V890.802H298.035L266.964 912.082V996.973H356.858L384.724 981.4L376.945 968.23Z" fill="#1E1E1C"/>
+                        <path d="M304.631 62.5476H236.659L215.225 74.3547L222.912 86.9937L240.352 78.5138H297.316L310.483 96.2591V155.272H235.661L224.166 144.412L224.212 123.362L262.482 106.172L272.561 120.382L261.67 129.116L270.842 142.055L292.37 124.541L265.176 87.1323L209.303 113.704L209.257 151.667L228.183 171.215H325.485V89.7202L304.631 62.5476Z" fill="#1E1E1C"/>
+                        <path d="M442.874 78.56V165.069L414.147 199.566H390.763V216.525H419.117L445.544 185.656L457.875 171.261V62.6169H379.918C371.86 69.9415 362.176 78.7449 353.909 86.2774C353.909 102.082 353.909 124.379 353.909 140.438C367.006 151.136 380.963 162.55 391.599 171.238C405.509 158.137 416.563 147.624 429.869 135.077C421.021 124.102 413.288 114.721 406.159 105.987C401.677 110.053 399.169 112.41 395.384 115.83C400.284 121.768 404.859 127.337 409.875 133.39C403.396 139.814 397.265 145.359 391.204 151.251C383.076 144.481 376.388 138.913 368.887 132.674C368.887 122.785 368.887 105.848 368.887 95.7046C374.066 90.9679 382.054 82.9501 386.884 78.5369" fill="#1E1E1C"/>
+                        <path d="M168.571 62.5476H112.118V171.215H127.305V78.5138H163.276L180.043 91.9845L195.045 83.7357L168.571 62.5476Z" fill="#1E1E1C"/>
+                        <path d="M38.6886 148.502L54.7353 157.605L47.1416 171.376L23.3387 157.906C23.4083 141.501 23.5012 125.118 23.5709 108.713L0.0234375 108.667L0.0931045 92.6316L23.6406 92.7471C23.7799 61.8314 23.9192 30.9157 24.0586 0H76.3553L97.4644 23.4063L85.4817 33.0645L70.5729 16.2435L39.1299 16.0817C38.8976 41.5444 39.0138 67.3768 38.7815 92.8626L88.4541 93.1168L88.3845 108.69H38.7119" fill="#1E1E1C"/>
+                        <path d="M121.291 232.468H185.593L202.36 245.939V325.169H217.361H229.298V309.18H217.361V237.713L190.888 216.525L105.592 216.964" fill="#1E1E1C"/>
+                        <path d="M164.995 325.169V309.18H153.036V237.713L127.119 216.964L81.0928 216.525V325.169H96.2802V232.468H121.291L138.034 245.939V325.169H153.036H164.995Z" fill="#1E1E1C"/>
+                        <path d="M514.538 325.169V309.249H502.578V237.713L476.128 216.525H390.833V325.169H405.997V232.468H470.833L487.6 245.939V325.169H502.578H514.538Z" fill="#1E1E1C"/>
+                        <path d="M358.484 295.733L333.613 309.203H268.079V246.286L284.637 232.492H345.851L345.526 254.858L320.167 272.511H306.86V288.847H323.163L358.298 264.332V216.549H282.779L252.961 238.337V325.146H339.209L365.938 309.203L358.484 295.733Z" fill="#1E1E1C"/>
+                        <path d="M518.81 370.549H462.357V479.193H477.544V386.492H513.539L530.282 399.963L545.284 391.737L518.81 370.549Z" fill="#1E1E1C"/>
+                        <path d="M244.276 331.015L260.532 321.888L252.984 308.071L229.112 321.426V370.619H205.564V386.562H229.112V479.263H281.664L302.634 456.272L290.698 446.568L275.742 463.273H244.276C244.16 437.811 244.392 412.025 244.276 386.562H293.949V370.619C276.95 370.711 261.275 370.526 244.276 370.619" fill="#1E1E1C"/>
+                        <path d="M382.426 423.138L394.757 414.635L379.964 394.279L322.884 421.706L322.837 459.646L341.764 479.193H439.019V397.745L418.165 370.573H350.24L328.806 382.38L336.492 394.995L353.909 386.516H410.873L424.017 404.261V463.25H349.241L337.746 452.414L337.793 431.364L376.04 414.173" fill="#1E1E1C"/>
+                        <path d="M712.159 324.915L706.632 310.081L678.557 321.565V366.483V477.276H693.814V366.483V331.87L712.159 324.915Z" fill="#1E1E1C"/>
+                        <path d="M776.741 421.128L789.072 412.625L774.279 392.269L717.176 419.696L717.152 457.636L736.079 477.183H833.334V395.712L812.48 368.562H744.531L723.121 380.346L730.784 392.985L748.224 384.505H805.165L818.332 402.251V461.24H743.533L732.038 450.403L732.084 429.354L770.331 412.14" fill="#1E1E1C"/>
+                        <path d="M321.745 692.669L316.218 677.858L288.143 689.342V734.259V845.052H303.4L303.423 734.259V699.624L321.745 692.669Z" fill="#1E1E1C"/>
+                        </g>
+                        <defs>
+                        <clipPath id="clip0_40_3">
+                        <rect width="839" height="1337" fill="white"/>
+                        </clipPath>
+                        </defs>
+                    </svg>
+                </div>
+                
+                <h2 class="text-4xl font-semibold tracking-tight">
+                    La rebelión de la basura
+                </h2>
+
+                <div class="text-xl leading-normal font-normal space-y-6 text-gray-800 swiss-text">
+                    <p>
+                        <strong class="font-semibold">Fragmentar la obsolescencia</strong> es un proyecto curatorial que incluye diversas exposiciones de BIENALSUR 2025. Explora obras y artistas que proponen posibles fisuras a la noción moderna de progreso tecnológico, habilita nuevas formas de observar la materia y el tiempo, las cosas y su durabilidad, con el desafío de fragmentar el futuro actualmente impuesto.
+                    </p>
+                    <p>
+                        <strong class="font-semibold">La rebelión de la basura</strong> parte de una crónica homónima del escritor rosarino Héctor Sebastianelli publicada en 1988 junto a un conjunto de grabados de artistas locales. El episodio narrado sucedió en Rosario en los años setenta a causa de un amotinamiento de cirujas frente a la municipalidad, como consecuencia de un conflicto sobre la recolección de residuos.
+                    </p>
+                    <p>
+                        En respuesta a esto, revitalizamos estas materialidades invisibles entre el consumo veloz y la atracción de lo nuevo, para transformarlas en materias particularmente significantes de las producciones contemporáneas. Se asume así una reflexión crítica y política no solo sobre la ecología de las cosas sino también sobre la supervivencia de los materiales.
+                    </p>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 2: LA FRACTURA -->
+    <section class="w-full py-16">
+        <svg width="1657" height="950" viewBox="0 0 1657 950" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto block">
+            <path d="M1657 515.153V435.042V411.671L1655.25 412.813L1499.48 515.153L1261.84 671.281L1176.81 727.159H953.927L953.899 671.281V516.49H1135.92L1137.95 515.153H1139.17H1137.95L1482.72 289.109V0L649.711 0.807799L423.157 178.691V515.153V834.624H1397.35V950L1657 817.465V817.604V515.153Z" fill="black"/>
+            <path d="M0 0V671.281H216.422V515.153V76.0446L326.957 0H0Z" fill="black"/>
+            <path d="M1214.24 322.758H1199.8L1195.23 325.125L1196.88 327.66L1200.58 325.961H1212.69L1215.47 329.499V341.309H1199.58L1197.13 339.137L1197.15 334.931L1205.28 331.476L1207.43 334.346L1205.11 336.073L1207.06 338.663L1211.63 335.153L1205.87 327.688L1193.98 333.009V340.585L1197.99 344.513H1218.67V328.19L1214.24 322.758Z" fill="white"/>
+            <path d="M700.454 344.513H718.38C720.19 342.953 722.222 341.198 724.059 339.61V329.694C721.108 327.437 718.213 325.209 715.819 323.343C712.702 326.128 710.197 328.357 707.218 331.003C709.194 333.315 710.948 335.32 712.563 337.159C713.565 336.295 714.121 335.794 714.984 335.07C713.871 333.816 712.841 332.619 711.728 331.337C713.175 329.972 714.567 328.802 715.931 327.549C717.74 328.97 719.271 330.167 720.941 331.476C720.941 333.566 720.941 336.073 720.941 338.217C719.772 339.22 718.547 340.334 717.434 341.281H703.711C703.711 331.922 703.711 322.034 703.711 312.674L707.58 311.281L706.411 308.329L700.454 310.613" fill="white"/>
+            <path d="M1113.15 322.758H1101.15V344.513H1104.38V325.961H1112L1115.57 328.663L1118.77 326.992L1113.15 322.758Z" fill="white"/>
+            <path d="M911.365 331.978H905.352L904.406 331.226L902.513 329.749V327.242L904.1 325.961H919.215L919.91 326.63L918.546 327.995L920.69 330.112L922.054 328.719L924.42 326.323L920.745 322.758H903.348L899.59 325.293V329.192H899.618V331.142L904.016 335.07H910.613H917.127H918.546L920.662 336.964V340.446L918.574 341.309H903.821L901.4 339.276L899.173 341.309L902.513 344.513H920.05L923.724 342.034V338.607V335.933L919.242 331.978H911.365Z" fill="white"/>
+            <path d="M999.604 322.758V325.961H1002.16V340.362L1007.68 344.513H1025.94V322.758H1022.71V341.309H1008.79L1005.34 338.719V322.758" fill="white"/>
+            <path d="M1017.53 209.694L1016.36 206.713L1010.4 209.025V217.994V240.195H1013.63V217.994V211.059L1017.53 209.694Z" fill="#6B7381"/>
+            <path d="M851.073 227.66H845.088L844.142 226.908L842.221 225.404V222.925L843.808 221.644H858.923L859.618 222.284L858.254 223.677L860.426 225.794L861.762 224.401L864.128 222.006L860.453 218.44H843.056L839.298 220.975L839.326 224.875V226.825L843.724 230.752H850.321H856.835H858.254L860.37 232.646V236.128L858.282 236.992H843.557L841.108 234.958L838.881 236.992L842.221 240.195H859.785L863.432 237.716V234.29V234.262V231.616L858.95 227.66H851.073Z" fill="#6B7381"/>
+            <path d="M946.688 218.44V221.644H949.222V236.045L954.733 240.195H972.993V218.44H969.764V236.992H955.846L952.423 234.373V218.44" fill="#6B7381"/>
+            <path d="M1030.56 234.373V218.44H1027.36H1024.79V221.644H1027.36V236.017L1032.9 240.195H1034.01V236.992L1030.56 234.373Z" fill="#6B7381"/>
+            <path d="M1044.53 236.017L1039.02 240.195H1037.79V236.992L1041.33 234.373V218.44H1044.53" fill="#6B7381"/>
+            <path d="M1037.77 236.992H1034.01V240.195H1037.77V236.992Z" fill="#6B7381"/>
+            <path d="M927.593 234.373V218.44H924.392H921.831V221.644H924.392V236.017L929.931 240.195H931.045V236.992L927.593 234.373Z" fill="#6B7381"/>
+            <path d="M941.566 236.017L936.055 240.195H934.83V236.992L938.365 234.373V218.44H941.566" fill="#6B7381"/>
+            <path d="M934.803 236.992H931.045V240.195H934.803V236.992Z" fill="#6B7381"/>
+            <path d="M1001.69 234.29L996.403 236.992H982.457V224.401L985.992 221.644H998.991L998.936 226.1L993.536 229.638H990.724V232.925H994.176L1001.64 228.022V218.44H985.602L979.256 222.813V240.195H997.6L1003.28 236.992L1001.69 234.29Z" fill="#6B7381"/>
+            <path d="M888.651 234.29L883.362 236.992H869.444V224.401L872.951 221.644H885.979L885.895 226.1L880.523 229.638H877.684V232.925H881.135L888.623 228.022V218.44H872.562L866.243 222.813V240.195H884.559L890.237 236.992L888.651 234.29Z" fill="#6B7381"/>
+            <path d="M1051.82 222.786L1058.14 218.44H1074.2V227.995L1066.72 232.925L1061.32 227.02L1066.13 223.315L1068.27 225.683L1065.74 227.688L1067.1 229.22L1071.48 226.351L1071.56 221.644H1058.53L1055.02 224.401V236.992H1068.94L1074.23 234.29L1075.82 236.992L1070.11 240.195H1051.82V222.786Z" fill="#6B7381"/>
+            <path d="M811.936 333.287L814.552 331.588L811.407 327.521L799.298 333.009L799.271 340.585L803.307 344.513H823.961V328.19L819.535 322.758H805.088L800.551 325.125L802.165 327.66L805.895 325.961H817.976L820.787 329.499V341.309H804.893L802.444 339.137V334.931L810.572 331.504" fill="white"/>
+            <path d="M738.115 124.15L735.527 122.284C736.946 120.056 738.394 117.799 739.813 115.571H755.318V133.287L747.301 137.326H730.377V120.028L733.689 115.599L736.222 117.242L733.606 120.919V134.15H746.633L752.033 131.393V118.774H741.567" fill="white"/>
+            <path d="M774.413 115.543H762.416V137.298H765.645V118.719H773.3L776.863 121.421L780.036 119.777L774.413 115.543Z" fill="white"/>
+            <path d="M700.454 115.543H718.38C720.19 117.103 722.222 118.858 724.059 120.446V130.362C721.108 132.618 718.213 134.875 715.819 136.713C712.702 133.928 710.197 131.699 707.218 129.053C709.194 126.741 710.948 124.735 712.563 122.897C713.565 123.76 714.121 124.262 714.984 124.986C713.871 126.24 712.841 127.437 711.728 128.719C713.175 130.084 714.567 131.254 715.931 132.507C717.74 131.086 719.271 129.889 720.941 128.579C720.941 126.49 720.941 123.983 720.941 121.811C719.772 120.808 718.547 119.694 717.434 118.747H703.711C703.711 128.106 703.711 137.994 703.711 147.354L707.58 148.747L706.411 151.727L700.454 149.443" fill="white"/>
+            <path d="M1181.79 120V137.326L1175.69 144.234H1170.71V147.632H1176.72L1182.34 141.448L1184.96 138.579V116.824H1168.4C1166.67 118.301 1164.64 120.056 1162.86 121.56C1162.86 124.735 1162.86 129.192 1162.86 132.395C1165.64 134.54 1168.62 136.824 1170.88 138.551C1173.83 135.933 1176.19 133.816 1179 131.309C1177.11 129.109 1175.47 127.242 1173.97 125.487C1173.02 126.295 1172.49 126.769 1171.68 127.465C1172.71 128.663 1173.69 129.777 1174.77 130.975C1173.41 132.256 1172.1 133.37 1170.82 134.54C1169.09 133.175 1167.67 132.061 1166.09 130.808C1166.09 128.83 1166.09 125.432 1166.09 123.398C1167.2 122.451 1168.9 120.836 1169.9 119.972" fill="white"/>
+            <path d="M1159.21 108.189L1158.02 105.209L1152.06 107.521V116.518V138.691H1155.32V116.518V109.582L1159.21 108.189Z" fill="white"/>
+            <path d="M1201.47 125.543L1198.88 123.677C1200.3 121.449 1201.75 119.192 1203.17 116.964H1218.67V134.68L1210.65 138.719H1193.73V121.421L1197.04 116.992L1199.57 118.635L1196.96 122.312V135.543H1209.99L1215.39 132.786V120.167H1204.92" fill="white"/>
+            <path d="M1132.32 127.465L1134.94 125.766L1131.8 121.699L1119.66 127.187V134.763L1123.67 138.691H1144.35V122.368L1139.92 116.936H1125.48L1120.94 119.304L1122.55 121.839L1126.26 120.139H1138.36L1141.18 123.677V135.488H1125.28L1122.83 133.315V129.109L1130.96 125.683" fill="white"/>
+            <path d="M936.333 115.543V118.719H938.866V133.148L944.377 137.298H962.638V115.543H959.409V134.095H945.491L942.067 131.476V115.543" fill="white"/>
+            <path d="M930.849 115.543H912.923C911.114 117.103 909.082 118.858 907.217 120.446V130.362C910.167 132.618 913.062 134.875 915.456 136.713C918.574 133.928 921.079 131.699 924.057 129.053C922.081 126.741 920.327 124.735 918.713 122.897C917.711 123.76 917.126 124.262 916.291 124.986C917.405 126.24 918.435 127.437 919.548 128.719C918.101 130.084 916.709 131.254 915.345 132.507C913.536 131.086 912.005 129.889 910.334 128.579C910.334 126.49 910.334 123.983 910.334 121.811C911.504 120.808 912.756 119.694 913.842 118.747H927.565C927.565 128.106 927.565 137.994 927.565 147.354L923.696 148.747L924.865 151.727L930.821 149.443" fill="white"/>
+            <path d="M968.456 119.889L974.803 115.543H990.836V125.098L983.376 130L977.976 124.123L982.764 120.418L984.935 122.786L982.374 124.791L983.766 126.323L988.136 123.454L988.192 118.719H975.192L971.685 121.476V134.095H985.603L990.892 131.393L992.478 134.095L986.772 137.298H968.456V119.889Z" fill="white"/>
+            <path d="M991.058 109.722L984.962 113.008V109.332L991.058 106.045V109.722Z" fill="white"/>
+        </svg>
+    </section>
+
+    <!-- SECCIÓN 3: OTRAS TEMPORALIDADES -->
+    <section class="page-container my-20 clearfix">
+        
+        <!-- SVG TÍTULO (CON CEÑIDO DE TEXTO) -->
+        <div class="title-shape-wrap">
+             <svg viewBox="0 0 850 833" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+                <g clip-path="url(#clip0_53_37)">
+                <path d="M536.77 206.394H595.782L611.088 218.049V286.413H624.897H635.839V272.61H624.897V210.952L600.602 192.656L522.375 193.047" fill="#1E1E1C"/>
+                <path d="M576.828 286.413V272.61H565.885V210.952L542.111 193.047L499.904 192.656V286.413H513.843V206.394H536.77L552.142 218.049V286.413H565.885H576.828Z" fill="#1E1E1C"/>
+                <path d="M470.073 833H392.693C384.877 826.294 376.149 818.741 368.138 811.905V769.128C380.839 759.362 393.345 749.726 403.636 741.783C417.119 753.763 427.866 763.334 440.762 774.793C432.165 784.819 424.674 793.349 417.77 801.357C413.406 797.646 410.996 795.497 407.348 792.372C412.103 786.968 416.532 781.89 421.417 776.355C415.164 770.495 409.172 765.417 403.31 760.013C395.429 766.198 388.915 771.277 381.62 777.006C381.62 786.056 381.62 796.864 381.62 806.11C386.636 810.407 392.042 815.29 396.732 819.262H456.004C456.004 778.895 456.004 736.313 456.004 695.946L439.329 689.956L444.41 677.195L470.138 687.091" fill="#1E1E1C"/>
+                <path d="M230.119 833H152.74C144.924 826.294 136.196 818.741 128.184 811.905V769.128C140.885 759.362 153.391 749.726 163.682 741.783C177.165 753.763 187.912 763.334 200.809 774.793C192.211 784.819 184.72 793.349 177.816 801.357C173.452 797.646 171.042 795.497 167.395 792.372C172.15 786.968 176.579 781.89 181.464 776.355C175.211 770.495 169.219 765.417 163.356 760.013C155.475 766.198 148.962 771.277 141.667 777.006C141.667 786.056 141.667 796.864 141.667 806.11C146.682 810.407 152.088 815.29 156.778 819.262H216.05C216.05 778.895 216.05 736.313 216.05 695.946L199.376 689.956L204.456 677.195L230.184 687.091" fill="#1E1E1C"/>
+                <path d="M172.671 458.169H110.403L90.732 468.326L97.7665 479.265L113.724 471.907H165.962L178.077 487.273V538.188H109.425L98.8738 528.812L98.9389 510.647L134.046 495.802L143.295 508.043L133.265 515.595L141.732 526.794L161.468 511.624L136.521 479.395L85.2607 502.313V535.063L102.586 551.926H191.82V481.609L172.671 458.169Z" fill="#1E1E1C"/>
+                <path d="M137.433 623.871H123.429V717.562H137.433V623.871Z" fill="#1E1E1C"/>
+                <path d="M137.433 591.056V611.175H123.429V584.545L137.433 591.056Z" fill="#1E1E1C"/>
+                <path d="M91.9696 587.736L86.8891 574.975L61.1611 584.871V623.611V719.255H75.165V623.611V593.726L91.9696 587.736Z" fill="#1E1E1C"/>
+                <path d="M381.62 358.293L370.483 350.219C376.605 340.583 382.793 330.882 388.981 321.246H455.873V397.553L421.352 415.003H348.337V340.388L362.601 321.311L373.479 328.343L362.145 344.164V401.265H418.421L441.739 389.35V334.984H396.601" fill="#1E1E1C"/>
+                <path d="M51.7816 458.169H0V551.926H13.9387V471.907H46.8966L62.2682 483.562L76.0766 476.465L51.7816 458.169Z" fill="#1E1E1C"/>
+                <path d="M283.463 158.93L298.379 151.052L291.475 139.137L269.59 150.661V193.112H247.965V206.85H269.59V286.869H317.789L337.004 267.011L326.061 258.612L312.383 273.001H283.529C283.398 250.994 283.659 228.792 283.529 206.785H329.057V193.047C313.49 193.112 299.096 192.982 283.529 193.047" fill="#1E1E1C"/>
+                <path d="M220.804 321.181H298.184C306 327.887 314.728 335.44 322.739 342.276V385.053C310.038 394.819 297.532 404.455 287.241 412.398C273.758 400.418 263.011 390.847 250.115 379.388C258.712 369.362 266.203 360.832 273.107 352.824C277.471 356.535 279.881 358.684 283.529 361.809C278.774 367.213 274.345 372.291 269.46 377.826C275.712 383.685 281.705 388.764 287.567 394.168C295.448 387.983 301.961 382.904 309.257 377.175C309.257 368.124 309.257 357.316 309.257 348.071C304.241 343.774 298.835 338.891 294.145 334.919H234.877C234.873 375.286 234.873 417.867 234.873 458.235L251.548 464.225L246.467 476.986L220.739 467.09" fill="#1E1E1C"/>
+                <path d="M373.935 211.473L401.291 192.656H470.529V233.87L438.353 255.03L414.97 229.638L435.747 213.751L444.996 223.908L434.054 232.568L439.981 239.079L458.87 226.708L459.13 206.394H402.985L387.809 218.309V272.61H447.927L470.724 260.955L477.563 272.61L452.943 286.413H373.935V211.473Z" fill="#1E1E1C"/>
+                <path d="M298.965 782.932L310.234 775.574L296.686 757.995L244.318 781.694V814.444L261.644 831.307H350.877V760.99L331.728 737.551H269.395L249.789 747.708L256.824 758.646L272.781 751.289H325.019L337.069 766.589V817.504H268.483L257.996 808.194V790.028L293.103 775.184" fill="#1E1E1C"/>
+                <path d="M697 54.8867H645.219V148.643H659.157V68.6246H692.18L707.552 80.2791L721.295 73.1171L697 54.8867Z" fill="#1E1E1C"/>
+                <path d="M562.433 19.793L577.349 11.9149L570.445 0L548.56 11.5242V53.9751H526.935V67.713H548.56V147.732H596.759L615.973 127.873L605.031 119.474L591.353 133.863H562.498C562.368 111.857 562.629 89.6546 562.498 67.6479H608.027V53.91C592.46 53.9751 578.065 53.8448 562.498 53.91" fill="#1E1E1C"/>
+                <path d="M483.1 71.6847V126.05L459.716 137.9H403.506V80.865L414.839 64.9785L403.896 57.9468L389.697 77.0236V151.638H462.713L497.234 134.254V57.9468H448.057H447.341H431.513L411.843 86.9201L451.64 115.828L465.579 95.3842L454.05 87.6363L447.667 97.1422L428.908 84.1856L438.418 71.6847" fill="#1E1E1C"/>
+                <path d="M798.088 100.463L809.421 93.1055L795.873 75.5913L743.506 99.2257L743.44 131.975L760.831 148.838H850V78.5211L830.916 55.082H768.582L748.912 65.3041L755.946 76.1772L771.969 68.8851H824.207L836.257 84.1856V135.101H767.67L757.119 125.725L757.184 107.56L792.226 92.7148" fill="#1E1E1C"/>
+                </g>
+                <defs>
+                <clipPath id="clip0_53_37">
+                <rect width="850" height="833" fill="white"/>
+                </clipPath>
+                </defs>
+            </svg>
+        </div>
+
+        <!-- TEXTO CEÑIDO -->
+        <div class="text-body font-light text-gray-900 swiss-text">
+            
+            <!-- Subtítulo Esculpido -->
+            <div class="mb-12">
+                <p class="text-lead font-medium">
+                    La pregunta ¿cuándo? y ¿por qué?<br>
+                    no tiene una respuesta única.<br>
+                    Es una posición. Es un acto de in-<br>
+                    disciplina contra el sistema<br>
+                    que impone el descarte.
+                </p>
+            </div>
+
+            <!-- Texto Principal Expandido -->
+            <div class="mb-12 space-y-6 text-gray-700">
+                <p>
+                    "Basura" no es el fin de la materia; es una categoría impuesta. Es el sedimento simbólico de una modernidad que acelera el consumo y exige el reemplazo. Pero ese sistema de progreso lineal puede, y debe, ser fragmentado.
+                </p>
+                <p>
+                    Esta es la rebelión material: la acción deliberada de <strong>romper la linealidad</strong>. Es el acto de recolección, reapropiación y reinvención que transforma lo que fue dado por muerto.
+                </p>
+                <p>
+                    Es el sedimento simbólico de una modernidad que acelera el consumo. Al recuperar estos fragmentos, no solo los salvamos del olvido, sino que activamos su potencial político para narrar otras historias posibles, aquellas que el mercado intenta silenciar bajo la etiqueta de lo inútil.
+                </p>
+                <p>
+                    Esta muestra invita a detener la mirada en el detalle, en la textura del desgaste, en la belleza de lo imperfecto. Es una militancia de la materia que nos exige repensar nuestra relación con el tiempo, con el consumo y con la huella que dejamos en el mundo.
+                </p>
+            </div>
+
+            <!-- Final Lúdico (Interacción Tipográfica) -->
+            <div class="mt-16 pt-12 border-t border-black interactive-text" id="interactiveSection">
+                <p class="text-3xl font-light mb-4">
+                    <span>Es</span> <span>la</span> <span>conjunción</span> <span>estética</span> <span>donde</span> <span>el</span> <span>residuo</span> <span>se</span> <span>vuelve</span> <span>signo.</span>
+                </p>
+                <p class="text-xl text-gray-600 mb-8">
+                    <span>El</span> <span>fallo</span> <span>se</span> <span>vuelve</span> <span>voz.</span> <span>Lo</span> <span>"achicharrado"</span> <span>se</span> <span>transforma</span> <span>en</span> <span>identidad.</span> <span>Cuando</span> <span>lo</span> <span>obsoleto</span> <span>se</span> <span>vuelve</span> <span>político,</span> <span>la</span> <span>linealidad</span> <span>se</span> <span>quiebra</span> <span>y</span> <span>se</span> <span>abren,</span> <span>por</span> <span>fin,</span> <span>otras</span> <span>temporalidades.</span>
+                </p>
+                <!-- Subtítulo final agrandado con interacción -->
+                <p class="text-4xl uppercase tracking-widest font-bold mt-8">
+                    <span>No</span> <span>es</span> <span>sobre</span> <span>los</span> <span>restos.</span> <span>Es</span> <span>sobre</span> <span>la</span> <span>persistencia.</span>
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECCIÓN 4: CAPAS DE SENTIDO (EXPANSIÓN) -->
+    <section class="page-container my-24 pt-12 border-t border-gray-300">
+        <div class="grid grid-cols-12 gap-10">
+            
+            <!-- Sobre la empresa/evento -->
+            <div class="col-span-12 md:col-span-6 pr-8 md:border-r border-gray-200">
+                <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-gray-500 mb-6">Sobre BIENALSUR</h4>
+                <div class="text-lg font-light leading-relaxed text-gray-800 mb-4 swiss-text">
+                    <p class="mb-4">
+                        BIENALSUR es la Bienal Internacional de Arte Contemporáneo del Sur, una plataforma para el arte y la cultura en construcción permanente. Organizada por la Universidad Nacional de Tres de Febrero (UNTREF), busca establecer una red global de colaboración asociativa que reivindica la cultura como un derecho humano.
+                    </p>
+                    <p>
+                        Con procesos que se despliegan en los cinco continentes, BIENALSUR conecta artistas, curadores y públicos diversos, rompiendo con las lógicas tradicionales de circulación del arte.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Recursos y Contacto -->
+            <div class="col-span-12 md:col-span-6 flex flex-col gap-12 md:pl-4">
+                <!-- Descargas -->
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-gray-500 mb-6">Recursos de Prensa</h4>
+                    <ul class="space-y-4 text-xl font-medium">
+                        <li>
+                            <a href="#" class="download-link inline-flex items-center gap-3 group">
+                                <span class="group-hover:text-black text-gray-700">Descargar Nota de Prensa (PDF)</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="download-link inline-flex items-center gap-3 group">
+                                <span class="group-hover:text-black text-gray-700">Kit de Imágenes Alta Resolución</span>
+                            </a>
+                        </li>
+                         <li>
+                            <a href="#" class="download-link inline-flex items-center gap-3 group">
+                                <span class="group-hover:text-black text-gray-700">Logos y Guía de Marca</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Contacto -->
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-gray-500 mb-6">Contacto</h4>
+                    <div class="text-lg leading-relaxed">
+                        <p class="font-bold">Javo Veraldi</p>
+                        <p class="text-gray-600 mb-1">Coordinación de Prensa</p>
+                        <p><a href="mailto:prensa@bienalsur.org" class="underline hover:text-black">prensa@bienalsur.org</a></p>
+                        <p>+54 11 1234 5678</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="page-container py-12 border-t border-black">
+        <div class="grid grid-cols-12 gap-6">
+            <div class="col-span-12">
+                <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-gray-400 mb-6">Con el apoyo de</h4>
+                <div class="flex flex-wrap gap-8 items-center opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+                    <span class="font-bold text-lg tracking-wide">BIENALSUR</span>
+                    <span class="font-bold text-lg tracking-wide">UNTREF</span>
+                    <span class="font-bold text-lg tracking-wide">Fundación Foro del Sur</span>
+                    <span class="font-bold text-lg tracking-wide">Municipalidad de Rosario</span>
+                    <span class="font-bold text-lg tracking-wide">AECID</span>
+                    <span class="font-bold text-lg tracking-wide">UNESCO</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script Interacción Lúdica -->
+    <script>
+        const interactiveSection = document.getElementById('interactiveSection');
+        const spans = interactiveSection.querySelectorAll('span');
+
+        interactiveSection.addEventListener('mousemove', (e) => {
+            const mouseX = e.clientX;
+            const mouseY = e.clientY;
+
+            spans.forEach(span => {
+                const rect = span.getBoundingClientRect();
+                const spanX = rect.left + rect.width / 2;
+                const spanY = rect.top + rect.height / 2;
+
+                const dist = Math.sqrt(Math.pow(mouseX - spanX, 2) + Math.pow(mouseY - spanY, 2));
+                const maxDist = 200; // Radio de efecto ajustado
+
+                if (dist < maxDist) {
+                    // Efecto basado en proximidad
+                    const weight = 100 + (800 * (1 - dist / maxDist)); // Peso de 100 a 900
+                    const spacing = (1 - dist / maxDist) * 1.5; // Letter spacing sutil
+                    
+                    span.style.fontWeight = weight;
+                    span.style.letterSpacing = `${spacing}px`;
+                } else {
+                    // Regresar al peso original si el mouse está lejos
+                    // Hack rápido para respetar el bold original del título vs texto normal
+                    if (span.parentElement.classList.contains('font-bold') || span.parentElement.classList.contains('text-4xl')) {
+                         span.style.fontWeight = 700;
+                    } else {
+                         span.style.fontWeight = 300;
+                    }
+                    span.style.letterSpacing = '0px';
+                }
+            });
+        });
+
+        interactiveSection.addEventListener('mouseleave', () => {
+            spans.forEach(span => {
+                // Reset al salir
+                if (span.parentElement.classList.contains('font-bold') || span.parentElement.classList.contains('text-4xl')) {
+                     span.style.fontWeight = 700;
+                } else {
+                     span.style.fontWeight = 300;
+                }
+                span.style.letterSpacing = '0px';
+            });
+        });
+    </script>
+
+</body>
+</html>

@@ -7,19 +7,20 @@
     <meta name="description" content="Proyecto curatorial 'Fragmentar la obsolescencia' y 'La rebelión de la basura'. Exposición artística en el Centro Cultural Parque de España.">
     <meta name="author" content="BIENALSUR">
     
-    <!-- Open Graph / Facebook / WhatsApp -->
+    <!-- Open Graph / Facebook / WhatsApp (EDITAR CON URL FINAL) -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://tu-usuario.github.io/tu-repo/">
     <meta property="og:title" content="Dossier: Fragmentar la obsolescencia">
     <meta property="og:description" content="La rebelión de la basura. Del 15 Oct al 30 Nov en el CCPE.">
+    <meta property="og:image" content="https://bienalsur.org/images/logo_bienalsur_share.jpg"> 
     
     <!-- Favicon -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%231E1E1C%22/></svg>">
 
-    <!-- Tailwind CSS -->
+    <!-- Tailwind CSS (CDN para despliegue rápido en GitHub Pages) -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Configuración de Tailwind para forzar la fuente en móviles -->
+    <!-- Configuración de Tailwind: Tipografía Global -->
     <script>
         tailwind.config = {
             theme: {
@@ -27,19 +28,22 @@
                     fontFamily: {
                         sans: ['"Saira Condensed"', 'sans-serif'],
                     },
+                    colors: {
+                        primary: '#1E1E1C',
+                        secondary: '#333333',
+                    }
                 },
             },
         }
     </script>
     
-    <!-- Fuentes: Saira Condensed -->
+    <!-- Google Fonts: Saira Condensed (Variable Font para animación suave) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Fix técnico: &amp; en lugar de & para validación estricta en móviles -->
-    <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@100..900&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@100..900&display=swap" rel="stylesheet">
 
     <style>
-        /* --- CONFIGURACIÓN BASE --- */
+        /* --- CONFIGURACIÓN BASE "SWISS STYLE" --- */
         :root {
             --bg-color: #ffffff;
             --text-primary: #1E1E1C;
@@ -51,13 +55,14 @@
             background-color: var(--bg-color);
             color: var(--text-primary);
             overflow-x: hidden;
+            /* Renderizado de fuentes premium */
             font-feature-settings: "kern", "liga", "clig", "calt";
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
-            text-rendering: optimizeLegibility; /* Mejora el renderizado en móviles */
+            text-rendering: optimizeLegibility;
         }
 
-        /* --- SISTEMA DE RETÍCULA (GRID) --- */
+        /* --- SISTEMA DE RETÍCULA --- */
         .page-container {
             width: 100%;
             max-width: 1000px; 
@@ -66,11 +71,11 @@
             padding-right: 4rem; 
         }
 
-        /* --- MICROTIPOGRAFÍA SUIZA --- */
+        /* --- TIPOGRAFÍA EDITORIAL --- */
         .swiss-text {
             hyphens: auto;
             -webkit-hyphens: auto;
-            text-wrap: pretty;
+            text-wrap: pretty; /* Evita viudas y huérfanas automáticamente */
             text-align: left;
         }
         
@@ -78,20 +83,23 @@
         .text-body { font-size: 1.125rem; line-height: 1.5; font-weight: 300; color: var(--text-secondary); }
 
         /* --- CEÑIDO DE TEXTO (SHAPE OUTSIDE) --- */
+        /* Solo activo en desktop para mantener la legibilidad */
         .title-shape-wrap {
             float: left;
             width: 50%;
-            height: 580px;
+            height: auto; /* Ajuste automático según SVG */
             margin-right: 3rem;
             margin-bottom: 1rem;
+            /* Polígono simplificado para el ceñido */
             shape-outside: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
             shape-margin: 2.5rem;
         }
 
-        /* --- INTERACCIÓN TIPOGRÁFICA --- */
+        /* --- INTERACCIÓN LÚDICA (HOVER) --- */
         .interactive-text span {
             display: inline-block;
             font-weight: 300;
+            /* Transición optimizada para performance */
             transition: font-weight 0.1s linear, letter-spacing 0.1s linear;
             cursor: default;
             transform-origin: center;
@@ -111,7 +119,7 @@
             border-color: #666;
         }
 
-        /* --- RESPONSIVE --- */
+        /* --- RESPONSIVE MOBILE --- */
         @media (max-width: 768px) {
             .page-container { 
                 padding-left: 1.5rem; 
@@ -121,13 +129,17 @@
                 float: none; 
                 width: 100%; 
                 height: auto; 
-                shape-outside: none; 
+                shape-outside: none; /* Desactivamos ceñido en móvil */
                 margin-right: 0;
                 margin-bottom: 2rem;
             }
             svg {
                 max-width: 100%;
                 height: auto;
+            }
+            /* Ajuste óptico para títulos en pantallas pequeñas */
+            h2 {
+                line-height: 1.1;
             }
         }
     </style>
@@ -143,7 +155,7 @@
         </header>
 
         <div class="grid grid-cols-12 gap-8">
-            <!-- Columna Izquierda -->
+            <!-- Columna Izquierda (Metadatos) -->
             <aside class="col-span-12 md:col-span-4 space-y-10 pr-0 md:pr-6 md:border-r border-gray-100">
                 <div>
                     <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-gray-500 mb-2">Coordenadas</h3>
@@ -173,7 +185,7 @@
                 </div>
             </aside>
 
-            <!-- Columna Derecha -->
+            <!-- Columna Derecha (Contenido Principal) -->
             <main class="col-span-12 md:col-span-8 flex flex-col gap-10">
                 
                 <!-- SVG Hero Title -->
@@ -426,23 +438,22 @@
         </div>
     </footer>
 
-    <!-- Script Interacción Lúdica -->
+    <!-- Script Interacción Lúdica (Optimizado) -->
     <script>
-        // Se ejecuta solo cuando el DOM está completamente cargado
         document.addEventListener('DOMContentLoaded', () => {
             const interactiveSection = document.getElementById('interactiveSection');
             
-            // Comprobamos si existe la sección para evitar errores en consola
+            // Seguridad: verificar existencia del elemento
             if (!interactiveSection) return;
 
             const spans = interactiveSection.querySelectorAll('span');
             
-            // Detectar si el dispositivo es táctil para optimizar eventos
+            // Detección táctil para mejorar UX en móviles
             const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
 
             if (!isTouchDevice) {
                 interactiveSection.addEventListener('mousemove', (e) => {
-                    // Usamos requestAnimationFrame para suavidad visual (60fps)
+                    // requestAnimationFrame para 60 FPS estables
                     window.requestAnimationFrame(() => {
                         const mouseX = e.clientX;
                         const mouseY = e.clientY;
@@ -456,6 +467,7 @@
                             const maxDist = 200; 
 
                             if (dist < maxDist) {
+                                // Mapeo de distancia a peso (100-900)
                                 const weight = 100 + (800 * (1 - dist / maxDist));
                                 const spacing = (1 - dist / maxDist) * 1.5; 
                                 
@@ -474,8 +486,6 @@
             }
 
             function resetSpan(span) {
-                // Al limpiar el estilo inline, el navegador vuelve a usar la regla CSS
-                // ".interactive-text span { font-weight: 300; }" restaurando el estado Light original.
                 span.style.fontWeight = '';
                 span.style.letterSpacing = '';
             }
